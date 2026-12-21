@@ -1,0 +1,23 @@
+# Secrets and runtime data never go in this repo.
+.env
+*.env
+.personal/
+.archive/
+contacts.json
+state/
+backup/*/logs/
+*.key
+*.pem
+# CI and deployment material
+.github/*.env
+.github/**/.env
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+authorized_keys
+vault/
+secrets/
+runtime/
+logs/

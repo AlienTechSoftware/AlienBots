@@ -1,0 +1,50 @@
+# PubBot: Hermes 1.0.6 settings. Container pubbot, HERMES_HOME /opt/data = /srv/bots/pubbot.
+# Edit src/bots/pubbot/hermes/config.yaml, then run src/update_bot. Never edit on the VM.
+# Secrets go in .env, never here. Reference: Hermes cli-config.yaml.example (v1.0.6).
+
+# Gemini free tier: fast (0.6 s in our test) but Google may train on prompts.
+# Acceptable here: the support channels are public anyway.
+model:
+  provider: gemini
+  default: gemini-3.5-flash-lite
+
+providers:
+  groq:
+    api: https://api.groq.com/openai/v1
+    api_key: "${GROQ_API_KEY}"
+    discover_models: false
+    models:
+      - qwen/qwen3.8-27b
+      - openai/gpt-oss-120b
+
+fallback_providers:
+  - provider: groq
+    model: qwen/qwen3.8-27b
+
+# Public bot: GitHub code reading and issue writing only. No terminal, file, browser, code,
+# delegation, cron, Discord admin, memory or session search.
+platform_toolsets:
+  cli: [mcp-github]
+  discord: [mcp-github]
+
+# GitHub: code read, issues create/modify. Token: Contents read, Issues write,
+# Pull requests/Actions/Metadata read. No code write.
+mcp_servers:
+  github:
+    command: /opt/tools/github-mcp-server
+    args: ["stdio", "--toolsets", "repos,issues,pull_requests"]
+    env:
+      GITHUB_PERSONAL_ACCESS_TOKEN: "${GITHUB_TOKEN}"
+
+# No memory: public input must never become something the bot "remembers".
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+
+discord:
+  require_mention: true        # answer only when @mentioned
+  auto_thread: true            # one thread per question keeps channels clean
+  reactions: true
+
+plugins:
+  auto_apply: false            # no unattended plugin updates

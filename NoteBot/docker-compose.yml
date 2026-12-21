@@ -1,0 +1,23 @@
+# NoteBot: the NoteCraft support bot (Rust runtime). One bot = one container.
+# Values in ${...} come from the VM's .env for this bot, never from this file.
+services:
+  notebot-rust:
+    image: litebot-rs:bot
+    container_name: notebot-rust
+    restart: unless-stopped
+    mem_limit: 128m
+    environment:
+      BOT_NAME: notebot
+      DISCORD_ALLOWED_CHANNELS: "${NOTEBOT_ALLOWED_CHANNELS:-}"
+      DISCORD_OPEN_CHANNELS: "${NOTEBOT_OPEN_CHANNELS:-}"
+      WATCH_AUTHOR: "${NOTEBOT_WATCH_AUTHOR:-}"
+    volumes:
+      - /srv/bots/notebot:/opt/data:ro
+      - /srv/bots/notebot/state:/opt/state
+    networks: [notebot]
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+networks:
+  notebot: {}

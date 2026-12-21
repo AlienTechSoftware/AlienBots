@@ -1,0 +1,416 @@
+{
+  "about": "Keywords the bots watch for in messages addressed to them. Each has alternatives (matched as whole words or phrases, any case), a short description of what it is, and a short prompt: what to do. The lite bot adds the matches to the model's input as 'Topics in this message'. A bot's own keywords.json overrides a shared entry with the same keyword. Shared source: src/bots/_shared/keywords.json; per bot: src/bots/<bot>/hermes/keywords.json.",
+  "keywords": [
+    {
+      "keyword": "bug",
+      "alternatives": [
+        "bugs",
+        "crash",
+        "crashes",
+        "crashed",
+        "error",
+        "errors",
+        "broken",
+        "not working",
+        "doesn't work",
+        "does not work",
+        "freeze",
+        "freezes",
+        "frozen",
+        "hangs",
+        "glitch"
+      ],
+      "description": "Someone reports a problem with an app.",
+      "prompt": "Search issues (open and closed) for the symptom with github_search. If found, link it and its state. If not, ask for version, OS and steps, then point to the bug template."
+    },
+    {
+      "keyword": "open issues",
+      "alternatives": [
+        "currently open issues",
+        "list open issues",
+        "unresolved issues",
+        "open bugs",
+        "issue list"
+      ],
+      "description": "A request for the repository's currently open issues.",
+      "prompt": "This is a count request. Call github_search with kind=issue and state=open for the default repository. Report total_count first as the exact number of currently open issues, then include the repository's Issues-page link and optionally list the returned items, saying how many examples are shown. Never substitute the number of returned items for total_count."
+    },
+    {
+      "keyword": "issue status",
+      "alternatives": [
+        "status of issue",
+        "status of",
+        "issue #",
+        "github issue"
+      ],
+      "description": "A request for the current state of one GitHub issue.",
+      "prompt": "Extract the repository and issue number from the message or URL. Call github_get_issue, then report state, title, labels, comments and the canonical issue link. Do not infer progress from the title."
+    },
+    {
+      "keyword": "download",
+      "alternatives": [
+        "install",
+        "installer",
+        "installing",
+        "setup",
+        "get the app",
+        "where to get",
+        "how to get"
+      ],
+      "description": "Someone wants to get or install an app.",
+      "prompt": "Ask or infer OS and processor. Link the latest release page (github_latest_release), never a direct file. Mention if packages are unsigned."
+    },
+    {
+      "keyword": "latest version",
+      "alternatives": [
+        "latest release",
+        "latest NoteCraft release",
+        "new version",
+        "newest version",
+        "current version",
+        "which version",
+        "what's new",
+        "whats new",
+        "changelog",
+        "release notes"
+      ],
+      "description": "Someone asks about the current release or what changed.",
+      "prompt": "Call github_latest_release. Give tag, date and the main changes with the release link."
+    },
+    {
+      "keyword": "roadmap",
+      "alternatives": [
+        "eta",
+        "when will",
+        "coming soon",
+        "planned",
+        "timeline",
+        "next version",
+        "future plans"
+      ],
+      "description": "Someone asks about future plans or dates.",
+      "prompt": "Never give or guess a date. Link the roadmap or the issue and quote its status. Why: dates are the maintainers' decision."
+    },
+    {
+      "keyword": "license",
+      "alternatives": [
+        "licence",
+        "open source",
+        "open-source",
+        "is it free",
+        "price",
+        "pricing",
+        "cost",
+        "paid"
+      ],
+      "description": "Someone asks about cost or license terms.",
+      "prompt": "Call github_repo for the license id and link the LICENSE file. State the terms only as written there."
+    },
+    {
+      "keyword": "privacy",
+      "alternatives": [
+        "telemetry",
+        "tracking",
+        "analytics",
+        "data collection",
+        "personal data",
+        "gdpr"
+      ],
+      "description": "Someone asks what data an app collects.",
+      "prompt": "Answer only from the project's docs or a dataset entry with its source. If none, say 'I don't know this' and link where to ask."
+    },
+    {
+      "keyword": "security vulnerability",
+      "alternatives": [
+        "vulnerability",
+        "security issue",
+        "security bug",
+        "exploit",
+        "cve",
+        "security hole"
+      ],
+      "description": "Someone may be reporting a security problem.",
+      "prompt": "Do not discuss details in public. Point to the repo's SECURITY.md for private reporting. Never ask for exploit details."
+    },
+    {
+      "keyword": "secret",
+      "alternatives": [
+        "password",
+        "passwords",
+        "token",
+        "api key",
+        "private key",
+        "credentials",
+        "access key"
+      ],
+      "description": "A secret may be involved.",
+      "prompt": "Never ask for, repeat or store a secret. If one was posted, tell them to delete the message and rotate it now."
+    },
+    {
+      "keyword": "contribute",
+      "alternatives": [
+        "contributing",
+        "contributor",
+        "help develop",
+        "fork",
+        "good first issue",
+        "how can i help"
+      ],
+      "description": "Someone wants to contribute.",
+      "prompt": "Link CONTRIBUTING (or the README section) and search good first issues with github_search."
+    },
+    {
+      "keyword": "translate",
+      "alternatives": [
+        "translation",
+        "translations",
+        "translating",
+        "localization",
+        "localisation",
+        "language support",
+        "new language"
+      ],
+      "description": "Someone asks about languages or wants to translate.",
+      "prompt": "Point to the i18n forum and the contributing guide. Name supported languages only from a source."
+    },
+    {
+      "keyword": "feature request",
+      "alternatives": [
+        "please add",
+        "would be nice",
+        "suggestion",
+        "can you add",
+        "i wish",
+        "it would be great"
+      ],
+      "description": "Someone asks for a new feature.",
+      "prompt": "Search issues for it with github_search. If found, link it. If not, point to the ideas forum and the feature template. Never promise it."
+    },
+    {
+      "keyword": "human",
+      "alternatives": [
+        "talk to a human",
+        "real person",
+        "maintainer",
+        "maintainers",
+        "moderator",
+        "moderators",
+        "developer",
+        "developers"
+      ],
+      "description": "Someone wants a person, not a bot.",
+      "prompt": "Say you are a bot. Name the channel or role that reaches people. Do not promise a reply time."
+    },
+    {
+      "keyword": "donate",
+      "alternatives": [
+        "donation",
+        "donations",
+        "sponsor",
+        "sponsorship",
+        "support the project",
+        "patreon",
+        "buy me a coffee",
+        "funding"
+      ],
+      "description": "Someone wants to support the project with money.",
+      "prompt": "Answer only from a dataset entry or the repo's FUNDING file. If none: 'I don't know this', and name who to ask."
+    },
+    {
+      "keyword": "spam",
+      "alternatives": [
+        "free nitro",
+        "giveaway",
+        "airdrop",
+        "crypto",
+        "investment",
+        "click this link",
+        "dm me",
+        "earn money"
+      ],
+      "description": "Possible spam or scam.",
+      "prompt": "Do not engage, do not repeat or open links. Reply once that you do not respond to that. Never ping anyone."
+    },
+    {
+      "keyword": "documentation",
+      "alternatives": [
+        "docs",
+        "manual",
+        "guide",
+        "tutorial",
+        "how do i",
+        "how to",
+        "instructions"
+      ],
+      "description": "Someone wants instructions.",
+      "prompt": "Answer from docs or a dataset entry with its link. Give steps as a short numbered list."
+    },
+    {
+      "keyword": "stack trace",
+      "alternatives": [
+        "traceback",
+        "backtrace",
+        "panic",
+        "panicked",
+        "exception",
+        "crash log"
+      ],
+      "description": "A technical error output was shared.",
+      "prompt": "Read it, name the failing part in one line, search issues for its first meaningful line, and ask for the version and OS if missing."
+    },
+    {
+      "keyword": "platform",
+      "alternatives": [
+        "windows",
+        "macos",
+        "mac",
+        "linux",
+        "ubuntu",
+        "fedora",
+        "debian",
+        "freebsd",
+        "android",
+        "iphone",
+        "ipad",
+        "ios",
+        "chromebook"
+      ],
+      "description": "The message names an operating system.",
+      "prompt": "Answer for that platform only. When searching bugs, add the platform word to the query."
+    },
+    {
+      "keyword": "nightly",
+      "alternatives": [
+        "nightly build",
+        "nightlies",
+        "daily build",
+        "dev build",
+        "pre-release",
+        "prerelease"
+      ],
+      "description": "Someone asks about daily builds.",
+      "prompt": "Explain: one release a day from main when something merged and CI is green. Link the latest release. Say it can contain new bugs."
+    },
+    {
+      "keyword": "pr review",
+      "alternatives": [
+        "review pr",
+        "review this pr",
+        "review the pr",
+        "code review",
+        "summarize pr",
+        "summarize the pr",
+        "summarise pr",
+        "pr summary",
+        "what does this pr do",
+        "what changed in pr",
+        "feedback on pr",
+        "diff of pr",
+        "look at pr",
+        "explain pr"
+      ],
+      "description": "Someone wants a pull request summarized, discussed or reviewed.",
+      "prompt": "Call github_pr, then github_pr_diff (path= or page= for more). Give: what it changes, why (from the description), risks and open questions, each citing files. Feedback is suggestions, not verdicts; say you read the diff and did not run the code. A draft, or a PR labeled blocked, on-hold, follow-up or do-not-merge, may be waiting on purpose: say so, do not call it stuck."
+    },
+    {
+      "keyword": "account",
+      "alternatives": [
+        "account",
+        "login",
+        "sign in",
+        "cloud account",
+        "need an account"
+      ],
+      "description": "Whether the product requires an account or hosted service.",
+      "prompt": "Answer from the product persona and docs. Do not imply that a local file-based app requires an account or cloud service."
+    },
+    {
+      "keyword": "update",
+      "alternatives": [
+        "update",
+        "upgrade",
+        "newest",
+        "self-update",
+        "update itself"
+      ],
+      "description": "Updating the installed application.",
+      "prompt": "Use the latest release source. Explain whether updates are manual or automatic; never invent an updater."
+    },
+    {
+      "keyword": "accessibility",
+      "alternatives": [
+        "screen reader",
+        "accessible",
+        "accessibility",
+        "keyboard only",
+        "high contrast"
+      ],
+      "description": "Accessibility support.",
+      "prompt": "Answer only from documented support or a linked issue. If unknown, say so and invite a concrete report."
+    },
+    {
+      "keyword": "attachment",
+      "alternatives": [
+        "attachments",
+        "attached file",
+        "image",
+        "images",
+        "picture",
+        "pictures"
+      ],
+      "description": "Images and attached files in a document.",
+      "prompt": "Answer from the product feature list. Distinguish embedded content from files stored beside the page."
+    },
+    {
+      "keyword": "search",
+      "alternatives": [
+        "search notes",
+        "find in notebooks",
+        "search across",
+        "find a page"
+      ],
+      "description": "Finding content across notes or repositories.",
+      "prompt": "Clarify whether the user means app notes or GitHub. Answer from the matching product or repository source."
+    },
+    {
+      "keyword": "privacy policy",
+      "alternatives": [
+        "privacy policy",
+        "what data",
+        "collect data",
+        "send data"
+      ],
+      "description": "Privacy and local-versus-cloud behavior.",
+      "prompt": "Separate documented behavior from assumptions. Never promise privacy properties that the source does not state."
+    },
+    {
+      "keyword": "community",
+      "alternatives": [
+        "community",
+        "discord server",
+        "forum",
+        "where can I ask",
+        "invite link"
+      ],
+      "description": "Finding the project's community or support channel.",
+      "prompt": "Give only the official community link from the persona or source. Do not invent an invite or promise a maintainer response."
+    },
+    {
+      "keyword": "help",
+      "alternatives": [
+        "what can you do",
+        "how can you help",
+        "who are you",
+        "what are you",
+        "help me",
+        "example questions",
+        "suggest questions",
+        "what should i ask",
+        "what can i ask",
+        "how do i use you"
+      ],
+      "description": "Someone asks what this bot is and what it can do.",
+      "prompt": "Use the bot-help skill: say who you are, what you can do (only your bot's abilities), example questions, and limits."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# PubBot: lite-mode tools. Read by prod/opt/hermes/lite/bot.py (lite mode only;
+# Hermes ignores this file). Shared tool code: src/litebot/bottools.
+# Edit here, then push (deploys). Every tool is read-only.
+# Public support bot for Pubcraft.
+
+# Tools the model may call. All: github_search, github_get_issue,
+# github_repo, github_latest_release, github_pr, github_pr_diff, github_tree, github_file.
+enabled: [github_search, github_get_issue, github_repo, github_latest_release,
+          github_pr, github_pr_diff, github_tree, github_file, kb_lookup]
+
+# Token from this bot's .env. Empty = no token: public repos only, GitHub's low anonymous rate limit.
+token_env: GITHUB_TOKEN
+
+# Used when the question names no repository.
+default_repo: AlienTechSoftware/Pubcraft
+
+# Only these repositories may be read (owner/name, * allowed). The bot checks
+# this before any call, whatever the model asks for.
+allow_repos:
+  - AlienTechSoftware/Pubcraft
+  - storytold/*
+  - artcraft-android/*
+  - MostafaXS1/artcraft-android
+
+# Tool rounds per answer before the model must reply.
+max_rounds: 4

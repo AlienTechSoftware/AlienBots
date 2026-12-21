@@ -1,0 +1,246 @@
+{
+  "about": "Keywords the bots watch for in messages addressed to them. Each has alternatives (matched as whole words or phrases, any case), a short description of what it is, and a short prompt: what to do. The lite bot adds the matches to the model's input as 'Topics in this message'. A bot's own keywords.json overrides a shared entry with the same keyword. Shared source: src/bots/_shared/keywords.json; per bot: src/bots/<bot>/hermes/keywords.json.",
+  "keywords": [
+    {
+      "keyword": "notecraft",
+      "alternatives": [
+        "note craft"
+      ],
+      "description": "The NoteCraft product the user is asking about.",
+      "prompt": "Use the NoteCraft repository as the default source. For current releases, call github_latest_release and give the tag, date and release link."
+    },
+    {
+      "keyword": "onenote import",
+      "alternatives": [
+        "onenote",
+        "import",
+        "importer",
+        "importing",
+        ".one",
+        ".onepkg",
+        "onepkg",
+        "migrate from onenote"
+      ],
+      "description": "Importing OneNote notebooks into NoteCraft.",
+      "prompt": "Import only; export is not planned yet. Search issues for import problems. Ask for the NoteCraft version and the notebook type (.one or .onepkg)."
+    },
+    {
+      "keyword": "export",
+      "alternatives": [
+        "exporting",
+        "export to pdf",
+        "save as pdf",
+        "export to markdown",
+        "save as"
+      ],
+      "description": "Getting notes out of NoteCraft.",
+      "prompt": "Notes are plain HTML or Markdown files in folders: they can be copied as they are. Search issues for export features before answering more."
+    },
+    {
+      "keyword": "page format",
+      "alternatives": [
+        "html",
+        "markdown",
+        "cmgfm",
+        "gfm",
+        "index.md",
+        "index.html",
+        "page format"
+      ],
+      "description": "The file format of pages.",
+      "prompt": "Two formats: HTML (default) and CMGFM Markdown. Set per page, section, notebook or globally; it affects new pages only."
+    },
+    {
+      "keyword": "sync",
+      "alternatives": [
+        "syncing",
+        "cloud",
+        "onedrive",
+        "dropbox",
+        "google drive",
+        "icloud",
+        "syncthing",
+        "nextcloud"
+      ],
+      "description": "Syncing notes between devices.",
+      "prompt": "NoteCraft has no server: notes are files in a folder. Sync that folder with any sync tool. Search issues for conflict handling if asked."
+    },
+    {
+      "keyword": "rtl",
+      "alternatives": [
+        "right-to-left",
+        "right to left",
+        "arabic",
+        "hebrew",
+        "persian",
+        "farsi",
+        "urdu",
+        "bidi",
+        "bidirectional",
+        "caret",
+        "cursor"
+      ],
+      "description": "Right-to-left writing and the text caret.",
+      "prompt": "This is a top product priority. Search issues for the exact symptom (github_search with 'caret' or 'RTL'). Ask for the script, the OS and a short example."
+    },
+    {
+      "keyword": "sub-pages",
+      "alternatives": [
+        "subpage",
+        "subpages",
+        "sub-page",
+        "sub pages",
+        "nesting",
+        "nested pages",
+        "page levels"
+      ],
+      "description": "Pages inside pages.",
+      "prompt": "Notebook, section group, section and page are folders; sub-pages nest to any depth (OneNote stops at 3)."
+    },
+    {
+      "keyword": "notes location",
+      "alternatives": [
+        "where are my notes",
+        "notebook folder",
+        "data folder",
+        "file location",
+        "where is my notebook"
+      ],
+      "description": "Where notebooks are stored on disk.",
+      "prompt": "Notebooks are folders the user chose. Point to the docs for the default location; never guess a path."
+    },
+    {
+      "keyword": "log file",
+      "alternatives": [
+        "log",
+        "logs",
+        "logfile",
+        "notecraft.log",
+        "debug log"
+      ],
+      "description": "NoteCraft's log for bug reports.",
+      "prompt": "Windows: %APPDATA%\\NoteCraft\\notecraft.log. Linux, FreeBSD, macOS: ~/.config/notecraft/notecraft.log. Ask them to check it for private paths before sharing."
+    },
+    {
+      "keyword": "smartscreen",
+      "alternatives": [
+        "unsigned",
+        "unknown publisher",
+        "windows protected your pc",
+        "defender",
+        "antivirus",
+        "gatekeeper",
+        "not verified",
+        "signed"
+      ],
+      "description": "OS warnings when opening the app.",
+      "prompt": "Packages may be unsigned. Say so, why the OS warns, and link the release page so they can check the source. Never tell anyone to disable antivirus."
+    },
+    {
+      "keyword": "web version",
+      "alternatives": [
+        "playground",
+        "online version",
+        "in the browser",
+        "browser version",
+        "wasm"
+      ],
+      "description": "Running NoteCraft in a browser.",
+      "prompt": "Link the playground <https://playground.daijro.dev/head/notecraft/>. Say it may lag the latest source."
+    },
+    {
+      "keyword": "mobile",
+      "alternatives": [
+        "phone",
+        "tablet",
+        "mobile app",
+        "android app",
+        "ios app",
+        "iphone app"
+      ],
+      "description": "NoteCraft on phones and tablets.",
+      "prompt": "Search issues and repos for the mobile app status; answer only from what they say."
+    },
+    {
+      "keyword": "ocr",
+      "alternatives": [
+        "text in images",
+        "image text",
+        "read text from image"
+      ],
+      "description": "Reading text in images.",
+      "prompt": "Search issues for OCR status (github_search 'OCR') and answer from that."
+    },
+    {
+      "keyword": "artcraft",
+      "alternatives": [
+        "launcher",
+        "craft launcher",
+        "storytold",
+        "artcraft launcher"
+      ],
+      "description": "The ArtCraft launcher and organization.",
+      "prompt": "NoteCraft is independent and not affiliated with ArtCraft. The launcher listing is tracked in craft-launcher PR #979 (github_get_issue)."
+    },
+    {
+      "keyword": "dark mode",
+      "alternatives": ["dark theme", "light mode", "theme", "appearance"],
+      "description": "Changing the NoteCraft appearance.",
+      "prompt": "Answer only from the current NoteCraft docs or issues. If the setting is not documented, say so."
+    },
+    {
+      "keyword": "keyboard shortcuts",
+      "alternatives": ["keyboard shortcut", "shortcuts", "hotkey", "key bindings"],
+      "description": "Keyboard commands in NoteCraft.",
+      "prompt": "Link the shortcut documentation or search the repository. Do not invent key combinations."
+    },
+    {
+      "keyword": "table",
+      "alternatives": ["tables", "spreadsheet", "rows and columns"],
+      "description": "Tables in a NoteCraft page.",
+      "prompt": "Search the NoteCraft repository or issues for the current table support and cite the source."
+    },
+    {
+      "keyword": "equation",
+      "alternatives": ["equations", "math", "formula", "latex"],
+      "description": "Math and equation content.",
+      "prompt": "Search current NoteCraft support and issues. Do not claim equation support without a source."
+    },
+    {
+      "keyword": "spell check",
+      "alternatives": ["spellchecker", "spell checker", "spelling"],
+      "description": "Spelling support.",
+      "prompt": "Search current NoteCraft support and issues; distinguish app behavior from operating-system spell checking."
+    },
+    {
+      "keyword": "notebook",
+      "alternatives": ["new notebook", "create a notebook", "section", "section group", "page tree"],
+      "description": "Notebook and page organization.",
+      "prompt": "Explain the folder-based notebook, section and page model from the persona. Do not imply a NoteCraft cloud account."
+    },
+    {
+      "keyword": "conflict",
+      "alternatives": ["sync conflict", "conflicting copy", "two devices", "same page", "merge changes"],
+      "description": "Conflicting edits when files are synchronized.",
+      "prompt": "State what is documented and ask which sync tool and file format are involved. Never claim automatic conflict resolution without a source."
+    },
+    {
+      "keyword": "handwriting",
+      "alternatives": ["pen", "stylus", "ink", "draw", "drawing", "handwritten"],
+      "description": "Pen and handwriting support.",
+      "prompt": "Search current NoteCraft issues and docs for pen support. Distinguish drawing from OCR and do not promise handwriting recognition."
+    },
+    {
+      "keyword": "portable",
+      "alternatives": ["portable version", "without install", "no admin rights", "uninstall", "remove the app"],
+      "description": "Installation, portability and removal.",
+      "prompt": "Answer only from the platform's release and install documentation. Remind users that notebooks are separate files and must be kept."
+    },
+    {
+      "keyword": "print",
+      "alternatives": ["print a page", "printer", "paper", "print to pdf"],
+      "description": "Printing a NoteCraft page.",
+      "prompt": "Search current docs and issues for printing. Do not confuse printing with exporting the page file."
+    }
+  ]
+}

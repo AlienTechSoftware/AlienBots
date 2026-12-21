@@ -1,0 +1,272 @@
+{
+ "about": "Curated NoteCraft entries for the bots. Each has a source link at a pinned commit and a checked date. Shared by all bots; used through the kb_lookup tool.",
+ "entries": [
+  {
+   "id": "start-notebooks-folder",
+   "questions": [
+    "where are my notebooks stored",
+    "where do notes live on disk",
+    "what folder are my notebooks in"
+   ],
+   "keywords": [
+    "notebooks folder",
+    "documents",
+    "location",
+    "where",
+    "stored",
+    "disk"
+   ],
+   "answer": "Every notebook is in one folder: Documents\\NoteCraft on Windows, ~/Documents/NoteCraft elsewhere. Change it with --notebooks <path> or NOTECRAFT_NOTEBOOKS.",
+   "source": "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/how-to/start-a-notebook.md",
+   "source_commit": "ec794dd4",
+   "checked": "2026-12-19",
+   "applies_to": "NoteCraft desktop app"
+  },
+  {
+   "id": "first-notebook-welcome",
+   "questions": [
+    "what happens the first time I start NoteCraft",
+    "where is the welcome notebook"
+   ],
+   "keywords": [
+    "welcome",
+    "first",
+    "tour",
+    "start"
+   ],
+   "answer": "On an empty notebooks folder NoteCraft adds a 'Welcome to NoteCraft' notebook. It is yours to change or delete. File > New > Add the welcome notebook brings it back.",
+   "source": "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/how-to/start-a-notebook.md",
+   "source_commit": "ec794dd4",
+   "checked": "2026-12-19",
+   "applies_to": "NoteCraft desktop app"
+  },
+  {
+   "id": "sync-notebook",
+   "questions": [
+    "how do I sync my notes",
+    "does NoteCraft have sync",
+    "how do I back up my notebooks"
+   ],
+   "keywords": [
+    "sync",
+    "backup",
+    "onedrive",
+    "dropbox",
+    "google drive",
+    "icloud",
+    "syncthing",
+    "cloud"
+   ],
+   "answer": "NoteCraft has no sync of its own. A notebook is a folder of files, so put the notebooks folder where your sync tool already looks (OneDrive, Dropbox, Google Drive, iCloud Drive, Syncthing, a network share or git). Pass it with --notebooks.",
+   "source": "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/how-to/sync-a-notebook.md",
+   "source_commit": "ec794dd4",
+   "checked": "2026-12-19",
+   "applies_to": "NoteCraft desktop app"
+  },
+  {
+   "id": "page-format",
+   "questions": [
+    "what page formats are there",
+    "HTML or Markdown pages",
+    "how do I choose the page format"
+   ],
+   "keywords": [
+    "format",
+    "html",
+    "markdown",
+    "cmgfm",
+    "index.md",
+    "index.html"
+   ],
+   "answer": "A page is either HTML (index.html, the built-in default) or CommonMark + GFM (index.md). The first match wins: the format picked when creating the page, a _node.toml format above it, the global New pages setting, then HTML.",
+   "source": "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/how-to/choose-the-page-format.md",
+   "source_commit": "ec794dd4",
+   "checked": "2026-12-19",
+   "applies_to": "NoteCraft desktop app"
+  },
+  {
+   "id": "import-onenote",
+   "questions": [
+    "how do I import my OneNote notebook",
+    "can I import .one files",
+    "how do I move my OneNote notes"
+   ],
+   "keywords": [
+    "import",
+    "onenote",
+    ".one",
+    ".onepkg",
+    "onetoc2",
+    "migrate"
+   ],
+   "answer": "Use File > Open > Import notebook folder for a notebook's folder of .one files, Import File for one section, or Open Notebook.onetoc2 / a .onepkg package. The source is never changed. Import only: exporting back to .one is not planned. Unreadable sections are listed in import-errors.txt.",
+   "source": "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/how-to/move-your-notes.md",
+   "source_commit": "ec794dd4",
+   "checked": "2026-12-19",
+   "applies_to": "NoteCraft desktop app"
+  },
+  {
+   "id": "report-bug-logs",
+   "questions": [
+    "how do I report a bug",
+    "how do I send logs",
+    "where is the log file"
+   ],
+   "keywords": [
+    "bug",
+    "report",
+    "logs",
+    "log",
+    "feedback",
+    "crash"
+   ],
+   "answer": "Set diagnostics in File > Options > Privacy and diagnostics. Nothing is sent over the network automatically. Attach the local log to an issue or feedback report, after checking it for private paths. Log file: %APPDATA%\\NoteCraft\\notecraft.log on Windows, ~/.config/notecraft/notecraft.log elsewhere.",
+   "source": "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/how-to/capture-logs-and-feedback.md",
+   "source_commit": "ec794dd4",
+   "checked": "2026-12-19",
+   "applies_to": "NoteCraft desktop app"
+  },
+  {
+   "id": "diagnostics-levels",
+   "questions": [
+    "what log levels are there",
+    "how much does NoteCraft record"
+   ],
+   "keywords": [
+    "diagnostics",
+    "level",
+    "debug",
+    "telemetry",
+    "privacy",
+    "usage"
+   ],
+   "answer": "Five levels: none (default in release builds), usage, warning, error, debug. Everything stays on the device.",
+   "source": "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/how-to/capture-logs-and-feedback.md",
+   "source_commit": "ec794dd4",
+   "checked": "2026-12-19",
+   "applies_to": "NoteCraft desktop app"
+  },
+  {
+   "id": "dictation",
+   "questions": [
+    "how do I dictate",
+    "is there voice input",
+    "does dictation need an account"
+   ],
+   "keywords": [
+    "dictate",
+    "dictation",
+    "voice",
+    "microphone",
+    "speech",
+    "whisper"
+   ],
+   "answer": "Choose Dictate beside the ribbon tabs or press F8. The desktop packages include whisper-cli and a model. NoteCraft does not download them, use a hosted provider, or need an account. A source build needs --features voice.",
+   "source": "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/how-to/dictate.md",
+   "source_commit": "ec794dd4",
+   "checked": "2026-12-19",
+   "applies_to": "NoteCraft desktop app"
+  },
+  {
+   "id": "add-pictures-files",
+   "questions": [
+    "how do I add a picture",
+    "can I attach files to a page"
+   ],
+   "keywords": [
+    "picture",
+    "image",
+    "attach",
+    "file",
+    "insert"
+   ],
+   "answer": "Pictures and attached files go into the page's assets folder, and the page links to them with a relative path. Anything you drop into an assets folder yourself is an attachment too.",
+   "source": "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/how-to/add-pictures-and-files.md",
+   "source_commit": "ec794dd4",
+   "checked": "2026-12-19",
+   "applies_to": "NoteCraft desktop app"
+  },
+  {
+   "id": "subpages-depth",
+   "questions": [
+    "how many levels of sub-pages",
+    "can I nest pages"
+   ],
+   "keywords": [
+    "subpage",
+    "sub-page",
+    "nested",
+    "levels",
+    "section group",
+    "hierarchy"
+   ],
+   "answer": "Notebook, section group, section and page are each a folder. Sub-pages can nest to any depth; OneNote stops at three levels, NoteCraft does not.",
+   "source": "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/folder-format.md",
+   "source_commit": "ec794dd4",
+   "checked": "2026-12-19",
+   "applies_to": "NoteCraft desktop app"
+  },
+  {
+   "id": "folder-format",
+   "questions": [
+    "how are notes stored",
+    "what is the folder format"
+   ],
+   "keywords": [
+    "folder",
+    "format",
+    "files",
+    "storage",
+    "stored",
+    "plain files"
+   ],
+   "answer": "Notes are plain files in plain folders. A notebook is a folder of folders and files, which any sync or backup tool can copy as it is.",
+   "source": "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/folder-format.md",
+   "source_commit": "ec794dd4",
+   "checked": "2026-12-19",
+   "applies_to": "NoteCraft desktop app"
+  },
+  {
+   "id": "gaps",
+   "questions": [
+    "what is missing in NoteCraft",
+    "what does NoteCraft not do yet"
+   ],
+   "keywords": [
+    "missing",
+    "gaps",
+    "not supported",
+    "limitations",
+    "roadmap",
+    "not yet"
+   ],
+   "answer": "The current list of known gaps is kept in docs/gaps.md. Check it for the latest status before answering.",
+   "source": "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/gaps.md",
+   "source_commit": "ec794dd4",
+   "checked": "2026-12-19",
+   "applies_to": "NoteCraft desktop app"
+  },
+  {
+   "id": "rtl-text",
+   "questions": [
+    "does NoteCraft support Arabic",
+    "right to left text",
+    "how is Hebrew handled"
+   ],
+   "keywords": [
+    "arabic",
+    "hebrew",
+    "rtl",
+    "right to left",
+    "persian",
+    "urdu",
+    "bidi"
+   ],
+   "answer": "Right-to-left writing and the caret are a top product priority. The status and open issues are tracked in docs/rtl-in-word-and-onenote.md and on the issues tracker. Report a caret problem with the script, the OS and a short example.",
+   "source": "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/rtl-in-word-and-onenote.md",
+   "source_commit": "ec794dd4",
+   "checked": "2026-12-19",
+   "applies_to": "NoteCraft desktop app"
+  }
+ ]
+}

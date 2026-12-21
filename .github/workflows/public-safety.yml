@@ -1,0 +1,50 @@
+name: Public repository safety
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-public-tree:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Reject secret-bearing files
+        shell: bash
+        run: |
+          set -euo pipefail
+          bad='(^|/)(\.env|.*\.(pem|key|p12|pfx|crt)|id_rsa.*|id_ed25519.*|authorized_keys|contacts\.json)$'
+          if git ls-files | grep -E "$bad"; then
+            echo 'Secret-bearing or private files are tracked.' >&2
+            exit 1
+          fi
+
+      - name: Scan tracked text for credential material
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=$(git grep -Il . || true)
+          if [ -n "$files" ] && grep -nE '-----BEGIN (RSA|OPENSSH|EC|PRIVATE) KEY-----|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|discord(bot)?[_-]?token[[:space:]]*[:=][[:space:]]*[A-Za-z0-9_.-]{20,}' $files; then
+            echo 'Credential-like material found in tracked text.' >&2
+            exit 1
+          fi
+
+      - name: Validate JSON documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for path in Path('.').rglob('*.json'):
+              if '.git' in path.parts:
+                  continue
+              with path.open(encoding='utf-8') as stream:
+                  json.load(stream)
+              print(f'valid: {path}')
+          PY

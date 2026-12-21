@@ -1,0 +1,114 @@
+{
+  "about": "Keywords the bots watch for in messages addressed to them. Each has alternatives (matched as whole words or phrases, any case), a short description of what it is, and a short prompt: what to do. The lite bot adds the matches to the model's input as 'Topics in this message'. A bot's own keywords.json overrides a shared entry with the same keyword. Shared source: src/bots/_shared/keywords.json; per bot: src/bots/<bot>/hermes/keywords.json.",
+  "keywords": [
+    {
+      "keyword": "pub files",
+      "alternatives": [
+        ".pub",
+        "publisher",
+        "microsoft publisher",
+        "pub file",
+        "pub files"
+      ],
+      "description": "Opening Microsoft Publisher files in Pubcraft.",
+      "prompt": "Pubcraft reads .pub files; some parts are not read yet. Link the pub-format doc section 'What is not read'. Search issues for the exact element."
+    },
+    {
+      "keyword": "print",
+      "alternatives": [
+        "pdf",
+        "print-ready",
+        "print ready",
+        "bleed",
+        "crop marks",
+        "pdf/a",
+        "cmyk",
+        "spot color",
+        "spot colour",
+        "separations"
+      ],
+      "description": "Print and PDF output.",
+      "prompt": "Answer from the persona's feature list with its source. Search issues for the exact print feature before saying it is missing."
+    },
+    {
+      "keyword": "templates",
+      "alternatives": [
+        "template",
+        "flyer",
+        "brochure",
+        "newsletter",
+        "poster",
+        "business card"
+      ],
+      "description": "Starting designs.",
+      "prompt": "Search issues and docs for templates; answer only from what they say. If nothing: 'I don't know this', Did you mean: ..."
+    },
+    {
+      "keyword": "fonts",
+      "alternatives": [
+        "font",
+        "missing font",
+        "typeface",
+        "font substitution"
+      ],
+      "description": "Fonts in documents.",
+      "prompt": "Ask which font and OS. Search issues for font handling."
+    },
+    {
+      "keyword": "export",
+      "alternatives": [
+        "epub",
+        "export to word",
+        "docx",
+        "rtf",
+        "export to html",
+        "export to png",
+        "export"
+      ],
+      "description": "Output formats other than print PDF.",
+      "prompt": "List only the formats the persona's feature list names, with the source. Search issues for others."
+    },
+    {
+      "keyword": "feature parity",
+      "alternatives": [
+        "parity",
+        "missing feature",
+        "not supported",
+        "publisher feature",
+        "does not support"
+      ],
+      "description": "Gaps compared with Publisher.",
+      "prompt": "Link the feature parity doc. Search issues for the named feature."
+    },
+    {
+      "keyword": "mail merge",
+      "alternatives": ["mail-merge", "catalog merge", "merge from csv", "merge from excel"],
+      "description": "Pubcraft mail and catalog merge.",
+      "prompt": "Answer from the Pubcraft feature list. Warn users not to post personal data or recipient lists in Discord."
+    },
+    {
+      "keyword": "pubcraft and notecraft",
+      "alternatives": ["relation to notecraft", "same as notecraft", "difference from notecraft"],
+      "description": "How the two products relate.",
+      "prompt": "Explain the relationship from the persona only; keep Pubcraft and NoteCraft as separate products and direct questions to the other bot when appropriate."
+    },
+    {
+      "keyword": "pubx",
+      "alternatives": [".pubx", "publication file", "save a publication", "open a publication"],
+      "description": "Pubcraft's native publication format.",
+      "prompt": "Answer from the Pubcraft persona and current repository sources. Distinguish native .pubx files from imported .pub files."
+    },
+    {
+      "keyword": "build pubcraft",
+      "alternatives": ["compile pubcraft", "build from source", "rust build", "cargo build"],
+      "description": "Building Pubcraft from source.",
+      "prompt": "Search the repository's contributing or build documentation. Give commands only when the source confirms them."
+    },
+    {
+      "keyword": "document format",
+      "alternatives": ["file format", "open word", "open rtf", "save as", "pack and go"],
+      "description": "Pubcraft input and output formats.",
+      "prompt": "List only formats named by the persona or source, and say when support is partial."
+    }
+  ]
+}
