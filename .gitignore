@@ -19,5 +19,6 @@ id_ed25519*
 authorized_keys
 vault/
 secrets/
-runtime/
+runtime-state/
+runtime/**/target/
 logs/

@@ -1,7 +1,7 @@
 # PubBot: the PubCraft support bot (Rust runtime). One bot = one container.
 services:
   pubbot-rust:
-    image: litebot-rs:bot
+    image: ghcr.io/alientechsoftware/alienbots-litebot-rs:latest
     container_name: pubbot-rust
     restart: unless-stopped
     mem_limit: 128m

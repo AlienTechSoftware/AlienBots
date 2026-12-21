@@ -1,0 +1,34 @@
+name: Rust runtime
+
+on:
+  push:
+    branches: [main]
+    paths: ['runtime/litebot-rs/**']
+  pull_request:
+    paths: ['runtime/litebot-rs/**']
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test Rust runtime
+        working-directory: runtime/litebot-rs
+        run: cargo test --locked
+      - name: Log in to GHCR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build container
+        uses: docker/build-push-action@v6
+        with:
+          context: runtime/litebot-rs
+          push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+          tags: ghcr.io/alientechsoftware/alienbots-litebot-rs:latest

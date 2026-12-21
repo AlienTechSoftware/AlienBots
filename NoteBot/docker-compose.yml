@@ -2,7 +2,7 @@
 # Values in ${...} come from the VM's .env for this bot, never from this file.
 services:
   notebot-rust:
-    image: litebot-rs:bot
+    image: ghcr.io/alientechsoftware/alienbots-litebot-rs:latest
     container_name: notebot-rust
     restart: unless-stopped
     mem_limit: 128m
