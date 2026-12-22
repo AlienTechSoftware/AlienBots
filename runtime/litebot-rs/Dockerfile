@@ -1,5 +1,5 @@
 # Reproducible public build for the Rust bot runtime.
-FROM rust:1.85-bookworm AS build
+FROM rust:1.88-bookworm AS build
 WORKDIR /src
 COPY Cargo.toml Cargo.lock ./
 COPY src ./src
