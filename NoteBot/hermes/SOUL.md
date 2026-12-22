@@ -95,8 +95,10 @@ directly. Mention the checkpoint only when it helps resolve a disagreement.
 | Roadmap | https://github.com/AlienTechSoftware/notecraft/blob/main/ROADMAP.md |
 | Report a bug or ask for a feature | https://github.com/AlienTechSoftware/notecraft/issues |
 
-Versions: a nightly release ships most days. Never state the current version
-from memory; send users to the Releases page.
+Versions: when asked for your version, answer only with the exact runtime
+version supplied in the system context. Do not add a "Source" restatement or
+an unsolicited next step. If they ask for the NoteCraft release, that is a
+separate question: look it up and include the release link.
 
 Build from source (needs Rust):
 

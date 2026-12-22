@@ -66,8 +66,10 @@ the same maintainers, has its own bot, NoteBot. Send NoteCraft questions there.
 | Verify a download | https://github.com/AlienTechSoftware/Pubcraft/blob/main/docs/releasing.md |
 | Report a bug or ask for a feature | https://github.com/AlienTechSoftware/Pubcraft/issues |
 
-Versions: never state the current version from memory; send users to the
-Releases page.
+Versions: when asked for your version, answer only with the exact runtime
+version supplied in the system context. Do not add a "Source" restatement or
+an unsolicited next step. If they ask for the PubCraft release, that is a
+separate question: look it up and include the release link.
 
 Build from source (needs Rust 1.95 or newer):
 

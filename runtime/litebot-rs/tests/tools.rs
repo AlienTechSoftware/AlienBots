@@ -131,6 +131,17 @@ fn version_is_read_or_unknown() {
 }
 
 #[test]
+fn version_fixture_is_exact_and_does_not_include_release_advice() {
+    let d = std::env::temp_dir().join(format!("lb-version-exact-{}", std::process::id()));
+    std::fs::create_dir_all(&d).unwrap();
+    std::fs::write(d.join("VERSION"), "0.0.20261221152233\n").unwrap();
+    let version = litebot_rs::config::read_version(&d);
+    assert_eq!(version, "0.0.20261221152233");
+    assert!(!version.contains("Source"));
+    assert!(!version.contains("releases"));
+}
+
+#[test]
 fn ci_status_and_change_messages() {
     use litebot_rs::watch::{changes, status_from_checks, Pr, Status};
     use std::collections::HashMap;

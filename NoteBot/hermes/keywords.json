@@ -7,7 +7,7 @@
         "note craft"
       ],
       "description": "The NoteCraft product the user is asking about.",
-      "prompt": "Use the NoteCraft repository as the default source. For current releases, call github_latest_release and give the tag, date and release link."
+      "prompt": "Use the NoteCraft repository as the default source. For a bot version question, answer only with the exact bot runtime version from system context; do not add source wording or a next step. For a NoteCraft release question, call github_latest_release and give the tag, date and release link."
     },
     {
       "keyword": "onenote import",
