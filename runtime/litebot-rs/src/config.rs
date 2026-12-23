@@ -45,12 +45,24 @@ pub fn load(dir: &Path) -> Result<Config, String> {
         dir: dir.to_path_buf(),
         name,
         env,
-        model: cfg.get("model").cloned().unwrap_or(Value::Null),
+        model: model_section(&cfg),
         tools,
         soul,
         version: read_version(dir),
         about: std::fs::read_to_string(dir.join("capabilities.md")).unwrap_or_default(),
     })
+}
+
+/// The `model` section, with a top-level `fallback_providers` list moved into it.
+/// config.yaml writes the fallback next to `model:`, but the router reads it inside
+/// `model:`. Without this, the fallback route was never tried.
+pub fn model_section(cfg: &Value) -> Value {
+    let mut model = cfg.get("model").cloned().unwrap_or(Value::Null);
+    if let (Some(obj), Some(fb)) = (model.as_object_mut(), cfg.get("fallback_providers")) {
+        obj.entry("fallback_providers")
+            .or_insert_with(|| fb.clone());
+    }
+    model
 }
 
 /// Comma-separated IDs from an env value.
@@ -72,4 +84,31 @@ pub fn read_version(dir: &Path) -> String {
         .map(|v| v.trim().to_string())
         .filter(|v| !v.is_empty())
         .unwrap_or_else(|| "unknown".into())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn top_level_fallback_providers_reach_the_model_section() {
+        let cfg = yaml_to_json(
+            "model:\n  provider: gemini\n  default: m1\nfallback_providers:\n  - provider: groq\n    model: q1\n",
+        )
+        .unwrap();
+        let m = model_section(&cfg);
+        assert_eq!(m["provider"], "gemini");
+        assert_eq!(m["fallback_providers"][0]["provider"], "groq");
+        assert_eq!(m["fallback_providers"][0]["model"], "q1");
+    }
+
+    #[test]
+    fn nested_fallback_providers_are_kept() {
+        let cfg = yaml_to_json(
+            "model:\n  provider: gemini\n  default: m1\n  fallback_providers:\n    - provider: groq\n      model: q2\n",
+        )
+        .unwrap();
+        let m = model_section(&cfg);
+        assert_eq!(m["fallback_providers"][0]["model"], "q2");
+    }
 }
