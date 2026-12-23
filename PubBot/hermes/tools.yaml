@@ -6,7 +6,7 @@
 # Tools the model may call. All: github_search, github_get_issue,
 # github_repo, github_latest_release, github_pr, github_pr_diff, github_tree, github_file.
 enabled: [github_search, github_get_issue, github_repo, github_latest_release,
-          github_pr, github_pr_diff, github_tree, github_file, kb_lookup]
+          github_pr, github_pr_diff, github_tree, github_file, kb_lookup, bot_version]
 
 # Token from this bot's .env. Empty = no token: public repos only, GitHub's low anonymous rate limit.
 token_env: GITHUB_TOKEN
