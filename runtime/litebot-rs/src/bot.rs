@@ -302,6 +302,20 @@ impl EventHandler for Handler {
 
         let _ = msg.channel_id.broadcast_typing(&ctx.http).await;
         let question = strip_mention(&msg.content, bot);
+        if let Some(reply) = crate::direct::direct_reply(&question, &st.cfg.version) {
+            let builder = CreateMessage::new()
+                .content(reply)
+                .allowed_mentions(CreateAllowedMentions::new())
+                .reference_message(&msg);
+            if let Err(e) = msg.channel_id.send_message(&ctx.http, builder).await {
+                println!("[{}] send failed: {e}", st.cfg.name);
+            }
+            st.last_in_channel
+                .lock()
+                .unwrap()
+                .insert(chan, Instant::now());
+            return;
+        }
         let history = msg
             .channel_id
             .messages(&ctx.http, GetMessages::new().before(msg.id).limit(HISTORY))
@@ -620,7 +634,8 @@ fn tool_specs(st: &State) -> Vec<Value> {
                 .collect()
         })
         .unwrap_or_default();
-    let all = github_specs();
+    let mut all = github_specs();
+    all.push(json!({"name": "bot_version", "description": "This bot's own runtime version only. Not the NoteCraft release and not another app's version.", "parameters": {"type": "object", "properties": {}}}));
     all.into_iter()
         .filter(|s| {
             enabled
@@ -667,6 +682,9 @@ fn run_tool(st: &State, name: &str, args: &Value) -> Value {
         .as_str()
         .unwrap_or("")
         .to_string();
+    if name == "bot_version" {
+        return crate::direct::bot_version_result(&st.cfg.version);
+    }
     if name == "kb_lookup" {
         let q = args["query"].as_str().unwrap_or("");
         let hits = kb::lookup(q, &st.entries, args["limit"].as_u64().unwrap_or(3) as usize);

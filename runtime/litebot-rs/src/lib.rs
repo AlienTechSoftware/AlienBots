@@ -159,6 +159,7 @@ pub fn route_request(text: &str) -> (Option<&'static str>, Option<Value>) {
 pub mod access;
 pub mod bot;
 pub mod config;
+pub mod direct;
 pub mod jobs;
 pub mod memory;
 pub mod output_check;

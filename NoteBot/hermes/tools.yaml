@@ -6,7 +6,7 @@
 # Tools the model may call. All: github_search, github_get_issue,
 # github_repo, github_latest_release, github_pr, github_pr_diff, github_tree, github_file.
 enabled: [github_search, github_get_issue, github_repo, github_latest_release,
-          github_pr, github_pr_diff, github_tree, github_file, kb_lookup]
+          github_pr, github_pr_diff, github_tree, github_file, kb_lookup, bot_version]
 
 # Token from this bot's .env. Empty = no token: public repos only, GitHub's low anonymous rate limit.
 token_env: GITHUB_TOKEN
@@ -18,6 +18,12 @@ default_repo: AlienTechSoftware/notecraft
 # this before any call, whatever the model asks for.
 allow_repos:
   - AlienTechSoftware/notecraft
+  - AlienTechSoftware/notecraft-android
+  - AlienTechSoftware/notecraft-assets
+  - AlienTechSoftware/notecraft-website
+  - AlienTechSoftware/notecraft-ocr-lab
+  - AlienTechSoftware/NoteCraft-diagnostic
+  - AlienTechSoftware/AlienBots
   - storytold/*
   - artcraft-android/*
   - MostafaXS1/artcraft-android
