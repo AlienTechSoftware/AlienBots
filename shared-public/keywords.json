@@ -130,7 +130,7 @@
         "security hole"
       ],
       "description": "Someone may be reporting a security problem.",
-      "prompt": "Do not discuss details in public. Point to the repo's SECURITY.md for private reporting. Never ask for exploit details."
+      "prompt": "Do not discuss details in public. Always link the repo's SECURITY.md for private reporting (for NoteCraft: https://github.com/AlienTechSoftware/notecraft/blob/16d0a5af/SECURITY.md), even if the rest of the answer is short. Never ask for exploit details. Never answer only with 'I don't know this'."
     },
     {
       "keyword": "secret",
