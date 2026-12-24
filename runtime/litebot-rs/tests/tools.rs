@@ -5,8 +5,8 @@ use litebot_rs::kb;
 use serde_json::{json, Value};
 
 fn entries() -> Vec<Value> {
-    let p = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("data/notecraft/entries.json");
+    let p =
+        std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("data/notecraft/entries.json");
     let d: Value = serde_json::from_str(&std::fs::read_to_string(p).unwrap()).unwrap();
     d["entries"].as_array().unwrap().clone()
 }
