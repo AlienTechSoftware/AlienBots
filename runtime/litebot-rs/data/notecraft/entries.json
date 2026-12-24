@@ -392,6 +392,29 @@
       "source_commit": "b4056d11",
       "checked": "2026-12-23",
       "applies_to": "AlienTech bots"
+    },
+    {
+      "id": "security-reporting",
+      "questions": [
+        "who do I tell about a security issue",
+        "how do I privately disclose a security bug",
+        "what do I do if I find a vulnerability"
+      ],
+      "keywords": [
+        "security",
+        "vulnerability",
+        "security issue",
+        "security bug",
+        "exploit",
+        "cve",
+        "privately",
+        "security hole"
+      ],
+      "answer": "Report security problems privately, not in a public issue or chat. NoteCraft's SECURITY.md says how: https://github.com/AlienTechSoftware/notecraft/blob/16d0a5af/SECURITY.md . Do not post exploit details here.",
+      "source": "https://github.com/AlienTechSoftware/notecraft/blob/16d0a5af/SECURITY.md",
+      "source_commit": "16d0a5af",
+      "checked": "2026-12-24",
+      "applies_to": "NoteCraft"
     }
   ]
 }

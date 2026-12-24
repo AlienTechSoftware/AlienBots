@@ -88,6 +88,10 @@ fn knowledge_ranks_like_the_python_tool() {
         Some("sync-notebook")
     );
     assert_eq!(
+        top("I found a security vulnerability, who do I tell").as_deref(),
+        Some("security-reporting")
+    );
+    assert_eq!(
         top("how do I report a bug").as_deref(),
         Some("report-bug-logs")
     );
