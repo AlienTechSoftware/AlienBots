@@ -43,7 +43,7 @@ AlienBots/
 ```
 
 The runtime is Rust (`litebot-rs`). Each bot directory contains its own
-`docker-compose.yml`, `hermes/` configuration, avatar, and version.
+`hermes/` configuration, avatar, and version.
 
 ## Security and deployment
 
