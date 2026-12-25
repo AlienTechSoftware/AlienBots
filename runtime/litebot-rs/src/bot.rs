@@ -234,6 +234,34 @@ impl EventHandler for Handler {
         {
             return;
         }
+        // Owners (and admins added later) queue a memory proposal with #remember or #memory.
+        // The proposal waits for the owner's approve in DM; nothing reaches memory directly.
+        if !is_dm && st.owners.contains(&msg.author.id.get().to_string()) {
+            if let Some(text) = crate::memory::hashtag(&msg.content) {
+                let path = memory_path();
+                let mut store = crate::memory::load(&path);
+                let stamp = std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .map(|d| d.as_secs().to_string())
+                    .unwrap_or_default();
+                let reply = match crate::memory::propose(
+                    &mut store,
+                    crate::memory::Layer::Project,
+                    &text,
+                    &stamp,
+                ) {
+                    Some(id) => match crate::memory::save(&path, &store) {
+                        Ok(()) => format!(
+                            "Queued proposal #{id} for owner review. The owner approves it by DM: approve #{id}"
+                        ),
+                        Err(e) => format!("Not saved: {e}"),
+                    },
+                    None => "Nothing to save.".into(),
+                };
+                let _ = msg.channel_id.say(&ctx.http, reply).await;
+                return;
+            }
+        }
         let addressed = msg.mentions.iter().any(|u| u.id == bot)
             || msg
                 .referenced_message

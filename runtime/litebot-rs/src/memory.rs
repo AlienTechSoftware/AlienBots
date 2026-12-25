@@ -288,6 +288,31 @@ pub fn add_short(store: &mut Store, text: &str, at: &str, now: u64, ttl_secs: u6
     Some(id)
 }
 
+/// Text of an admin message that uses the `#remember` or `#memory` hashtag, with the tags removed.
+/// Returns None when no tag is present, the tag is part of a longer word, or nothing is left.
+/// The caller queues the text as a proposal; it never reaches memory without owner approval.
+pub fn hashtag(text: &str) -> Option<String> {
+    let mut kept = Vec::new();
+    let mut found = false;
+    for word in text.split_whitespace() {
+        let lower = word.to_lowercase();
+        if lower == "#remember" || lower == "#memory" {
+            found = true;
+        } else {
+            kept.push(word);
+        }
+    }
+    if !found {
+        return None;
+    }
+    let body = kept.join(" ");
+    if body.is_empty() {
+        None
+    } else {
+        Some(body)
+    }
+}
+
 /// Queues a proposal from the bot. Nothing becomes active until the owner approves it.
 pub fn propose(store: &mut Store, layer: Layer, text: &str, at: &str) -> Option<u64> {
     let text = clean(text)?;
@@ -379,6 +404,27 @@ fn finish(lines: Vec<String>) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn hashtag_remember_and_memory_queue_a_proposal() {
+        assert_eq!(
+            hashtag("#remember NoteCraft Android is in beta"),
+            Some("NoteCraft Android is in beta".into())
+        );
+        assert_eq!(
+            hashtag("Good to know. #memory the iOS repo is notecraft-ios"),
+            Some("Good to know. the iOS repo is notecraft-ios".into())
+        );
+        assert_eq!(hashtag("#REMEMBER  spaced   out "), Some("spaced out".into()));
+    }
+
+    #[test]
+    fn hashtag_without_text_or_tag_is_ignored() {
+        assert_eq!(hashtag("just chatting"), None);
+        assert_eq!(hashtag("#remember"), None);
+        assert_eq!(hashtag("#remember   "), None);
+        assert_eq!(hashtag("#remembered is not a tag"), None);
+    }
 
     #[test]
     fn parses_owner_commands() {

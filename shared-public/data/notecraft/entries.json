@@ -2,6 +2,35 @@
   "about": "Curated NoteCraft entries for the bots. Each has a source link at a pinned commit and a checked date. Shared by all bots; used through the kb_lookup tool.",
   "entries": [
     {
+      "id": "about-notecraft",
+      "questions": [
+        "what is notecraft",
+        "tell me about notecraft",
+        "what is the notecraft app",
+        "what is notecraft about",
+        "how do i try notecraft",
+        "where is the notecraft website"
+      ],
+      "keywords": [
+        "notecraft",
+        "about",
+        "overview",
+        "website",
+        "download",
+        "try",
+        "notecraft.cloud",
+        "onenote",
+        "alpha",
+        "status",
+        "links"
+      ],
+      "answer": "NoteCraft is an open-source, clean-room reimplementation of Microsoft OneNote, built in Rust. It is free, and its code is open to everyone. Notebooks, section groups, sections and pages are plain folders and files on your device, so any folder sync or backup tool works with them. It is alpha (0.x): it runs and is tested, but not finished, so keep a backup of notebooks you care about. Try it in the browser: https://notecraft.cloud/demo/ | Website: https://notecraft.cloud/ | Download: https://github.com/AlienTechSoftware/notecraft/releases | Code: https://github.com/AlienTechSoftware/notecraft | Report bugs: https://github.com/AlienTechSoftware/notecraft/issues | Contributing: https://github.com/AlienTechSoftware/notecraft/blob/main/CONTRIBUTING.md | Known gaps: https://github.com/AlienTechSoftware/notecraft/blob/main/docs/gaps.md | Roadmap: https://github.com/AlienTechSoftware/notecraft/blob/main/ROADMAP.md | Independent open-source project, not affiliated with Microsoft, OneNote, ArtCraft or getartcraft.com.",
+      "source": "https://github.com/AlienTechSoftware/notecraft/blob/30c86aa1/README.md",
+      "source_commit": "30c86aa1",
+      "checked": "2026-12-25",
+      "applies_to": "NoteCraft"
+    },
+    {
       "id": "start-notebooks-folder",
       "questions": [
         "where are my notebooks stored",
@@ -414,6 +443,119 @@
       "source": "https://github.com/AlienTechSoftware/notecraft/blob/16d0a5af/SECURITY.md",
       "source_commit": "16d0a5af",
       "checked": "2026-12-24",
+      "applies_to": "NoteCraft"
+    },
+    {
+      "id": "notecraft-features",
+      "questions": [
+        "what can notecraft do",
+        "what features does notecraft have",
+        "is notecraft like onenote",
+        "what works in notecraft"
+      ],
+      "keywords": [
+        "features",
+        "feature",
+        "works",
+        "can do",
+        "onenote",
+        "sub-pages",
+        "pages",
+        "sections",
+        "notebooks",
+        "ink",
+        "drawing",
+        "math",
+        "equations",
+        "mermaid",
+        "tags",
+        "search",
+        "themes",
+        "import",
+        "onenote import",
+        "languages",
+        "right to left",
+        "rtl",
+        "arabic",
+        "hebrew"
+      ],
+      "answer": "NoteCraft works like OneNote: notebooks, section groups, sections and pages, with sub-pages nested as deep as you like (OneNote caps it at three levels). You can write on the page, use tags (To Do, Important, Question and more), drawing and ink, equations, Mermaid diagrams, pictures and files, search across all notebooks, 12 themes, and import of OneNote .one and .onepkg files. Right-to-left text (Arabic, Hebrew, Persian, Urdu) is supported. Interface languages: 22. Full list and gaps: https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
+      "source": "https://github.com/AlienTechSoftware/notecraft/blob/958a44fd/README.md",
+      "source_commit": "958a44fd",
+      "checked": "2026-12-25",
+      "applies_to": "NoteCraft"
+    },
+    {
+      "id": "notecraft-status-platforms",
+      "questions": [
+        "is notecraft finished",
+        "is notecraft ready",
+        "what platforms does notecraft run on",
+        "does notecraft work on mac",
+        "does notecraft work on linux",
+        "what is missing in notecraft",
+        "is notecraft free",
+        "what license is notecraft"
+      ],
+      "keywords": [
+        "status",
+        "alpha",
+        "ready",
+        "finished",
+        "platforms",
+        "windows",
+        "macos",
+        "mac",
+        "linux",
+        "freebsd",
+        "android",
+        "missing",
+        "gaps",
+        "license",
+        "licence",
+        "mit",
+        "apache",
+        "free",
+        "open source",
+        "backup"
+      ],
+      "answer": "NoteCraft is alpha (0.0.x). It runs and is tested, but it is not finished and has had little use, so keep a backup of notebooks you care about. The folder format can still change before 0.1. Platforms: Windows, macOS, Linux, FreeBSD and Android, used most on Windows and Linux; macOS and Android get less testing. Builds are not signed with a trusted certificate. Licensed MIT or Apache-2.0, at your option, and free. Known gaps: https://github.com/AlienTechSoftware/notecraft/blob/main/docs/gaps.md",
+      "source": "https://github.com/AlienTechSoftware/notecraft/blob/958a44fd/README.md",
+      "source_commit": "958a44fd",
+      "checked": "2026-12-25",
+      "applies_to": "NoteCraft"
+    },
+    {
+      "id": "notecraft-repos-list",
+      "questions": [
+        "what are all notecraft repos",
+        "what repos does notecraft have",
+        "list the notecraft repositories",
+        "where is the notecraft code",
+        "what is the notecraft ios app",
+        "is there a notecraft ios app"
+      ],
+      "keywords": [
+        "repos",
+        "repositories",
+        "repo",
+        "list",
+        "all",
+        "github",
+        "source",
+        "code",
+        "ios",
+        "android",
+        "website",
+        "assets",
+        "ocr",
+        "diagnostic",
+        "alienbots"
+      ],
+      "answer": "Public NoteCraft repositories under AlienTechSoftware: notecraft (the desktop app, Rust): https://github.com/AlienTechSoftware/notecraft | notecraft-android (official Android app, Kotlin and Compose): https://github.com/AlienTechSoftware/notecraft-android | notecraft-ios (iOS app): https://github.com/AlienTechSoftware/notecraft-ios | notecraft-website (notecraft.cloud): https://github.com/AlienTechSoftware/notecraft-website | notecraft-assets (assets for NoteCraft projects): https://github.com/AlienTechSoftware/notecraft-assets | notecraft-ocr-lab (OCR and search testing): https://github.com/AlienTechSoftware/notecraft-ocr-lab | NoteCraft-diagnostic (diagnostic tool): https://github.com/AlienTechSoftware/NoteCraft-diagnostic | AlienBots (public source for the AlienTech bots): https://github.com/AlienTechSoftware/AlienBots",
+      "source": "https://github.com/orgs/AlienTechSoftware/repositories",
+      "source_commit": "checked-live",
+      "checked": "2026-12-25",
       "applies_to": "NoteCraft"
     }
   ]
